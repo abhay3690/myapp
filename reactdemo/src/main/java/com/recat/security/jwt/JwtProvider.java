@@ -8,7 +8,7 @@ import org.springframework.security.core.Authentication;
 
 @Component
 public class JwtProvider {
-    private final String jwtSecret = "mySecretKey";
+    private final String jwtSecret = "mySecretKey12345";
     private final long jwtExpiration = 86400000;
 
     public String generateToken(Authentication authentication) {
@@ -29,15 +29,26 @@ public class JwtProvider {
     }
 
     public String getUsernameFromJwt(String token) {
-        return Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token).getBody().getSubject();
+        return Jwts.parser()
+                .setSigningKey(jwtSecret)
+                .parseClaimsJws(token)
+                .getBody()
+                .getSubject();
     }
 
     public boolean validateToken(String token) {
         try {
             Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token);
             return true;
+        } catch (ExpiredJwtException e) {
+            System.out.println(" JWT expired");
+        } catch (MalformedJwtException e) {
+            System.out.println("Invalid JWT");
+        } catch (SignatureException e) {
+            System.out.println(" Invalid signature");
         } catch (Exception e) {
-            return false;
+            System.out.println("Token validation error: " + e.getMessage());
         }
+        return false;
     }
 }
