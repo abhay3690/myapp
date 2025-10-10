@@ -15,4 +15,12 @@ public class Role {
 
     @Column(unique = true, nullable = false)
     private String name; // ROLE_ADMIN, ROLE_USER
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
 }
