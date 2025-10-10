@@ -7,7 +7,6 @@ import com.recat.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.*;
 
 @Service
@@ -45,6 +44,9 @@ public class UserService {
         }
         user.setRoles(roles);
         return saveUser(user);
+    }
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
     }
 }
 

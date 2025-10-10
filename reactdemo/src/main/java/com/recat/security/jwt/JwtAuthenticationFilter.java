@@ -5,7 +5,6 @@ import com.recat.security.jwt.service.CustomUserDetailsService;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.*;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
@@ -31,11 +30,24 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         String token = null;
         String username = null;
+        String URL = request.getRequestURI();
 
         if (header != null && header.startsWith("Bearer ")) {
             token = header.substring(7);
             if (jwtProvider.validateToken(token)) {
-                username = jwtProvider.getUsernameFromJwt(token);
+                username = jwtProvider.getRoleFromJwt(token);
+                String role = jwtProvider.getRoleFromJwt(token);
+                if ("ADMIN".equals(role)) {
+                    if(!URL.contains("/admin/")) {
+                        response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied");
+                        return;
+                    }
+                } else if ("USER".equals(role)) {
+                    if(!URL.contains("/user/")){
+                        response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied");
+                        return;
+                    }
+                }
             }
         }
 
@@ -51,6 +63,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
+
 }
 
 

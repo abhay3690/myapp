@@ -1,14 +1,18 @@
 package com.recat.security.jwt;
 
 import io.jsonwebtoken.*;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
+import java.security.Key;
 import java.util.*;
 import java.util.stream.Collectors;
 import org.springframework.security.core.Authentication;
+import io.jsonwebtoken.Jwts;
 
 @Component
 public class JwtProvider {
-    private final String jwtSecret = "mySecretKey12345";
+    private final String jwtSecret = "5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437";
     private final long jwtExpiration = 86400000;
 
     public String generateToken(Authentication authentication) {
@@ -24,11 +28,11 @@ public class JwtProvider {
                 .claim("roles", roles)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))
-                .signWith(SignatureAlgorithm.HS512, jwtSecret)
+                .signWith(getSignInKey(),SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    public String getUsernameFromJwt(String token) {
+    public String getRoleFromJwt(String token) {
         return Jwts.parser()
                 .setSigningKey(jwtSecret)
                 .parseClaimsJws(token)
@@ -50,5 +54,10 @@ public class JwtProvider {
             System.out.println("Token validation error: " + e.getMessage());
         }
         return false;
+    }
+
+    private Key getSignInKey() {
+        byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 }
