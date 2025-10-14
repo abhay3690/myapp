@@ -1,7 +1,5 @@
 package com.recat.security.jwt.service;
 
-
-
 import com.recat.model.User;
 import com.recat.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,7 +1,6 @@
 package com.recat.service;
 
 
-
 import com.recat.dto.AuthRequest;
 import com.recat.dto.SignupRequest;
 import com.recat.model.Role;
@@ -21,12 +20,16 @@ import java.util.Set;
 @Service
 public class AuthService {
 
-    @Autowired private AuthenticationManager authenticationManager;
+    @Autowired
+    private AuthenticationManager authenticationManager;
     @Autowired
     private UserRepository userRepo;
-    @Autowired private RoleRepository roleRepo;
-    @Autowired private PasswordEncoder passwordEncoder;
-    @Autowired private JwtProvider jwtProvider;
+    @Autowired
+    private RoleRepository roleRepo;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+    @Autowired
+    private JwtProvider jwtProvider;
 
     public String registerUser(SignupRequest request) {
         if (userRepo.findByUsername(request.getUsername()).isPresent()) {

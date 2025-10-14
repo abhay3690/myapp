@@ -3,6 +3,7 @@ package com.recat.config;
 
 import com.recat.security.jwt.JwtAuthenticationFilter;
 import com.recat.security.jwt.service.CustomUserDetailsService;
+import com.recat.util.Constants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.*;
 import org.springframework.security.authentication.*;
@@ -47,7 +48,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/user/**").hasAnyRole(Constants.ROLE_USER, Constants.ROLE_ADMIN)
                         .anyRequest().authenticated()
                 );
 
